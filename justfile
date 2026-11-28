@@ -122,7 +122,7 @@ reseam-build version="0.0.0":
     cd reseam
     RESEAM_BIN="$cli" RESEAM_RELEASE_VERSION={{ quote(version) }} ./gradlew unsignedBundle
 
-# Build the Reseam bundle and inspect it with a temporary test signature
+# Build the Reseam bundle and verify signed source installation
 reseam-check: reseam-build
     #!/usr/bin/env bash
     set -euo pipefail
@@ -137,8 +137,19 @@ reseam-check: reseam-build
     script=scripts/reseam-release.sh
     bash "$script" index "$cli" "$scratch/edbfi-patches.reseam" v0.0.0 \
         http://127.0.0.1:18765 "$scratch/notes.md" "$scratch/site" "$scratch/bundle.pub"
+    "$cli" release patches "$scratch/edbfi-patches.reseam" --tag v0.0.0 \
+        --to "$scratch/local-source" --public-url "file://$scratch/local-source" --notes "$scratch/notes.md"
+    "$cli" bundle fetch --index "file://$scratch/local-source/patches.json" \
+        --version 0.0.0 --signer "$(cat "$scratch/bundle.pub")" --to "$scratch/fetched"
+    cmp -- "$scratch/edbfi-patches.reseam" "$scratch/fetched/edbfi-patches-0.0.0.reseam"
     "$cli" bundle keygen --out "$scratch/wrong.key"
     "$cli" bundle pubkey --key "$scratch/wrong.key" > "$scratch/wrong.pub"
+    if "$cli" bundle fetch --index "file://$scratch/local-source/patches.json" \
+            --version 0.0.0 --signer "$(cat "$scratch/wrong.pub")" --to "$scratch/rejected"; then
+        echo "Reseam source installation accepted an unrelated key." >&2
+        exit 1
+    fi
+    test ! -e "$scratch/rejected/edbfi-patches-0.0.0.reseam"
     if bash "$script" index "$cli" "$scratch/edbfi-patches.reseam" v0.0.0 \
             http://127.0.0.1:18765 "$scratch/notes.md" "$scratch/wrong-site" "$scratch/wrong.pub"; then
         echo "Reseam bundle verification accepted an unrelated key." >&2
