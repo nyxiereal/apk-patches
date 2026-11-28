@@ -163,8 +163,8 @@ All trees follow the naming and matching rules. Use the Reseam section for its l
 
 ## Reseam (`reseam/`)
 
-- Pin the `app.reseam.workspace` plugin and the CLI together at `1.0.1`. The workspace uses JDK 17. See the
-  [pinned SDK guide](https://github.com/Reseam/reseam/tree/v1.0.1/docs).
+- Pin the `app.reseam.workspace` plugin and the CLI together at `1.1.0`. The workspace uses JDK 17. See the
+  [pinned SDK guide](https://github.com/Reseam/reseam/tree/v1.1.0/docs).
 - Point `JAVA_HOME` at a native JDK 17. On arm64 Linux the CLI runs under QEMU and loads an x64 JVM from
   `tmp/inputs/temurin-17-x64` in the main checkout. Set `RESEAM_X64_JAVA_HOME` to change that path or
   `RESEAM_BIN` to use a compatible CLI executable instead of the platform default.
@@ -172,7 +172,7 @@ All trees follow the naming and matching rules. Use the Reseam section for its l
 
   ```sh
   export RESEAM_X64_BIN="$(just _reseam-cli)"
-  export RESEAM_X64_JAVA_HOME="${RESEAM_X64_BIN%/reseam-1.0.1/reseam}/temurin-17-x64"
+  export RESEAM_X64_JAVA_HOME="${RESEAM_X64_BIN%/reseam-1.1.0/reseam}/temurin-17-x64"
   reseam() { "$PWD/scripts/reseam-arm64.sh" "$@"; }
   reseam --version
   ```

@@ -7,8 +7,8 @@ cli_sha256 := "c25549bc17d59d2eb94fa5f86e60e9b77a02772ca88f7050f8f1276f923a9958"
 # Morphe's own verifier.
 morphe_cli_version := "2.2.0"
 morphe_cli_sha256 := "5ca0320ee05481df1ae3afd2f003bba3ff994d11d1f66ae48811ced71355e4fe"
-reseam_sdk_version := "1.0.1"
-reseam_cli_sha256 := "7c52bfba91e56aae7c3117840f2e76d37ab433b259aa605a40d35e5920c0c224"
+reseam_sdk_version := "1.1.0"
+reseam_cli_sha256 := "cdc3f4069298134ea019124d1755afbb0a51d64ddb04c0111e45e51fc8a9a1a5"
 jadx_sha256 := "6e5eacf500b64292bfb73c49797c1958f6ee44646e43e868039ae7feb573ff75"
 
 # Redroid (Android in a container, no VM). Android 15: Redroid's 16 image needs ashmem, which new kernels lack.
@@ -231,7 +231,7 @@ _reseam-cli:
             ;;
         'MSYS_NT'*' x86_64'|'MINGW64_NT'*' x86_64'|'CYGWIN_NT'*' x86_64')
             asset=reseam-windows-x64.exe
-            hash=9879469cee0e09477d027ce4cb65da5771874063500bf05d032dddcbc3991eb9
+            hash=aadf07d60cbcbe0edc7c1f161b40a22b655dd1a7e8fddefac57c068c9b2596d3
             ;;
         *)
             echo "No pinned Reseam {{ reseam_sdk_version }} CLI asset for $(uname -sm). Set RESEAM_BIN to a compatible executable." >&2

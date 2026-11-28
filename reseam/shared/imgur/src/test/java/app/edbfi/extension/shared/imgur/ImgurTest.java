@@ -3,6 +3,7 @@
 package app.edbfi.extension.shared.imgur;
 
 import java.util.Map;
+import org.json.JSONException;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
@@ -10,7 +11,7 @@ import static org.junit.Assert.assertNull;
 
 public final class ImgurTest {
     @Test
-    public void albumUsesCoverOrFirstValidImage() {
+    public void albumUsesCoverOrFirstValidImage() throws JSONException {
         assertEquals("https://i.imgur.com/Cover1m.jpg",
                 Imgur.coverFromJson("{\"data\":{\"cover\":\"Cover1\",\"images\":[{\"id\":\"Image2\"}]}}"));
         assertEquals("https://i.imgur.com/Image2m.jpg",
@@ -19,7 +20,7 @@ public final class ImgurTest {
     }
 
     @Test
-    public void singleImageCoverUsesTheReturnedImageId() {
+    public void singleImageCoverUsesTheReturnedImageId() throws JSONException {
         assertEquals("https://i.imgur.com/Real123m.jpg", Imgur.imageCoverFromJson("{\"data\":{\"id\":\"Real123\"}}"));
         assertNull(Imgur.imageCoverFromJson("{\"data\":{\"id\":123}}"));
         assertNull(Imgur.imageCoverFromJson("{\"data\":{\"id\":\"bad/id\"}}"));

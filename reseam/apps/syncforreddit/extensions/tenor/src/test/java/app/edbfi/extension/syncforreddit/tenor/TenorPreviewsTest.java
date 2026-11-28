@@ -3,6 +3,7 @@
 package app.edbfi.extension.syncforreddit.tenor;
 
 import java.net.URI;
+import org.json.JSONException;
 import org.json.JSONObject;
 import org.junit.Test;
 
@@ -34,7 +35,7 @@ public final class TenorPreviewsTest {
     }
 
     @Test
-    public void postSkipsSensitiveAndAlreadyProvidedThumbnails() {
+    public void postSkipsSensitiveAndAlreadyProvidedThumbnails() throws JSONException {
         JSONObject post = new JSONObject().put("url", PAGE.toString());
         assertNotNull(TenorPreviews.postModel(post, null));
         assertEquals("existing", TenorPreviews.postModel(post, "existing"));
